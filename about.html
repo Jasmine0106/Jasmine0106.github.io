@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>关于 · 潮汐笔记</title>
+    <meta name="description" content="关于潮汐笔记和它的作者。" />
+    <meta name="theme-color" content="#faf8f3" />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("tidelog.theme");
+          var param = new URLSearchParams(location.search).get("theme");
+          var prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = param || stored || (prefersDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        } catch (error) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6b5c'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f7fffb' font-family='Georgia,serif'%3E汐%3C/text%3E%3C/svg%3E"
+    />
+
+    <script defer src="./assets/js/site.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="./index.html" aria-label="潮汐笔记，返回首页">
+          <span class="brand__mark" aria-hidden="true">汐</span>
+          <span class="brand__name">潮汐笔记</span>
+          <span class="brand__latin">TideLog</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a class="site-nav__link" href="./index.html">首页</a>
+          <a class="site-nav__link" href="./archive.html">归档</a>
+          <a class="site-nav__link" href="./about.html" aria-current="page">关于</a>
+        </nav>
+        <div class="header-tools">
+          <button
+            class="icon-btn theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="切换主题"
+            title="切换主题"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <section class="about-hero">
+          <div>
+            <p class="eyebrow">About</p>
+            <h1 class="page-title">关于这个人，<br />和这个站点</h1>
+            <p class="page-lede">
+              你好，我是林澈。白天写代码，晚上写点别的，中间的空隙用来骑车和看海。这个博客开在 2026
+              年冬天，是我把散落各处的念头收拢回来的地方。
+            </p>
+          </div>
+          <div class="about-hero__avatar" aria-hidden="true"><span>澈</span></div>
+        </section>
+
+        <div class="about-grid">
+          <div class="prose">
+            <p>
+              我住在沿海的一座城市，习惯在傍晚沿着堤岸走二十分钟。潮水涨落的时间每天都不太一样，但它从来不会缺席。我把这个博客叫做潮汐，多少有点羡慕这种准时。
+            </p>
+            <p>
+              上一版博客在某个服务器到期之后和我失去了联系。趁着重新搭的机会，我想换个做法：不再追工具，不再做「等到有空再写」的计划，只留一个足够低成本的入口，让我随时能把一段话放进来。
+            </p>
+
+            <h2>为什么写下来</h2>
+            <p>
+              写下来的东西和想明白的东西，中间隔着一整条河。以前我总以为自己是在思考，其实只是在脑子里反复播放同一段情绪。写下来才逼着人把话说完整：这个判断的前提是什么，我为什么相信它，如果它错了会怎样。
+            </p>
+            <blockquote>
+              <p>大部分文章都是写给我自己看的，只是恰好放在了一个公开的地址上。</p>
+            </blockquote>
+
+            <h2>这里会出现什么</h2>
+            <p>大致三类东西，比例随季节变化：</p>
+            <ul>
+              <li>做东西时踩过的坑，和事后总结出来的方法；</li>
+              <li>跟效率无关，却让我记住某个下午的片段；</li>
+              <li>读过的书、走过的路，以及它们在我脑子里撞出来的东西。</li>
+            </ul>
+
+            <h2>关于名字</h2>
+            <p>
+              TideLog 是「潮汐笔记」的音译，选它是因为念起来像一句很短的口令。副标题「记录那些值得慢下来的念头」是某天早上写在便签上的，后来就一直留着了。
+            </p>
+          </div>
+
+          <aside>
+            <div class="about-card">
+              <p class="about-card__title">此刻</p>
+              <ul class="about-list">
+                <li>在写一个只用 HTML 和 CSS 的站点生成器</li>
+                <li>重读《The Design of Everyday Things》</li>
+                <li>周末沿着堤岸骑 40 公里</li>
+              </ul>
+            </div>
+
+            <div class="about-card">
+              <p class="about-card__title">联系</p>
+              <ul class="contact-list">
+                <li class="contact-row">
+                  <span class="contact-row__key">Mail</span>
+                  <span class="contact-row__val">hi@example.com</span>
+                </li>
+                <li class="contact-row">
+                  <span class="contact-row__key">GitHub</span>
+                  <span class="contact-row__val">@yourname</span>
+                </li>
+                <li class="contact-row">
+                  <span class="contact-row__key">RSS</span>
+                  <span class="contact-row__val">/feed.xml</span>
+                </li>
+              </ul>
+              <p class="placeholder-note">
+                以上为占位信息，换成你自己的联系方式即可；如果要真做订阅，可以把 feed.xml 生成出来。
+              </p>
+            </div>
+
+            <div class="about-card">
+              <p class="about-card__title">本站</p>
+              <ul class="about-list">
+                <li>纯静态：一个 CSS 文件管全部样式，没有框架、没有构建步骤</li>
+                <li>亮暗主题跟随系统，也可手动切换，选择存在浏览器本地</li>
+                <li>没有统计脚本、字体 CDN 和 Cookie 弹窗</li>
+                <li>图标是手写的内联 SVG</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__inner">
+          <div class="site-footer__brand">
+            <a class="brand" href="./index.html">
+              <span class="brand__mark" aria-hidden="true">汐</span>
+              <span class="brand__name">潮汐笔记</span>
+            </a>
+            <p class="site-footer__tagline">
+              记录那些值得慢下来的念头。技术、设计与日常观察，偶尔也写一点海。
+            </p>
+          </div>
+          <nav class="site-footer__nav" aria-label="页脚导航">
+            <a href="./index.html">首页</a>
+            <a href="./archive.html">归档</a>
+            <a href="./about.html">关于</a>
+          </nav>
+        </div>
+        <div class="site-footer__bottom">
+          <span>© <span data-year>2026</span> 林澈 · 潮汐笔记</span>
+          <span>手写 HTML / CSS / JS，<code>无框架</code>，<code>无构建</code></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
