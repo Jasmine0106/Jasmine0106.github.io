@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>潮汐笔记 · TideLog</title>
+    <meta
+      name="description"
+      content="潮汐笔记 TideLog：一个关于技术、设计与日常观察的个人博客。慢一点，写下来。"
+    />
+    <meta name="theme-color" content="#faf8f3" />
+
+    <!-- 主题在首屏渲染前确定，避免亮暗闪烁 -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("tidelog.theme");
+          var param = new URLSearchParams(location.search).get("theme");
+          var prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = param || stored || (prefersDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        } catch (error) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6b5c'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f7fffb' font-family='Georgia,serif'%3E汐%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- 文章数据：所有文章的清单在 data/articles.js，新增文章只需在那里加一行 -->
+    <script defer src="./data/articles.js"></script>
+
+    <script defer src="./assets/js/site.js"></script>
+    <script defer src="./assets/js/home.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="./index.html" aria-label="潮汐笔记，返回首页">
+          <span class="brand__mark" aria-hidden="true">汐</span>
+          <span class="brand__name">潮汐笔记</span>
+          <span class="brand__latin">TideLog</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a class="site-nav__link" href="./index.html" aria-current="page">首页</a>
+          <a class="site-nav__link" href="./archive.html">归档</a>
+          <a class="site-nav__link" href="./about.html">关于</a>
+        </nav>
+        <div class="header-tools">
+          <button
+            class="icon-btn theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="切换主题"
+            title="切换主题"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="wrap hero__inner">
+          <div>
+            <p class="eyebrow">TideLog · 2026</p>
+            <h1 class="hero__title">记录那些<br />值得<em>慢下来</em>的念头。</h1>
+            <p class="hero__lede">
+              关于技术、设计与日常观察的个人博客。不追热点，不写清单体，只把真正想明白的东西留在这里——像潮水退去后留在沙滩上的那些。
+            </p>
+            <div class="hero__meta" id="heroMeta"></div>
+          </div>
+          <a class="hero__latest" id="heroLatest" href="./post.html" hidden></a>
+        </div>
+      </section>
+
+      <noscript>
+        <div class="wrap">
+          <p class="noscript-note">
+            这个站点的文章列表由一小段 JavaScript 渲染。请启用 JavaScript 后刷新页面；所有文字内容本身是静态的，不会追踪你。
+          </p>
+        </div>
+      </noscript>
+
+      <section class="section" id="featuredSection" hidden>
+        <div class="wrap">
+          <div class="section__head">
+            <h2 class="section__title">本期精选</h2>
+            <span class="section__count">FEATURED</span>
+          </div>
+          <div id="featuredSlot"></div>
+        </div>
+      </section>
+
+      <section class="section" id="allSection">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 class="section__title">全部文章</h2>
+            <span class="section__count" id="resultCount">共 0 篇</span>
+          </div>
+
+          <div class="filter-bar">
+            <ul class="chips" id="tagChips" aria-label="按标签筛选"></ul>
+            <div class="search">
+              <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M16.2 16.2 21 21" />
+              </svg>
+              <label class="sr-only" for="q">搜索文章</label>
+              <input
+                class="search__input"
+                id="q"
+                type="search"
+                placeholder="搜索标题、摘要或标签…"
+                autocomplete="off"
+                spellcheck="false"
+                data-search-input
+              />
+              <kbd class="search__kbd" aria-hidden="true">/</kbd>
+            </div>
+          </div>
+
+          <ul class="grid" id="postGrid"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__inner">
+          <div class="site-footer__brand">
+            <a class="brand" href="./index.html">
+              <span class="brand__mark" aria-hidden="true">汐</span>
+              <span class="brand__name">潮汐笔记</span>
+            </a>
+            <p class="site-footer__tagline">
+              记录那些值得慢下来的念头。技术、设计与日常观察，偶尔也写一点海。
+            </p>
+          </div>
+          <nav class="site-footer__nav" aria-label="页脚导航">
+            <a href="./index.html">首页</a>
+            <a href="./archive.html">归档</a>
+            <a href="./about.html">关于</a>
+            <a href="#allSection">全部文章</a>
+          </nav>
+        </div>
+        <div class="site-footer__bottom">
+          <span>© <span data-year>2026</span> 林澈 · 潮汐笔记</span>
+          <span>手写 HTML / CSS / JS，<code>无框架</code>，<code>无构建</code></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
