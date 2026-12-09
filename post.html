@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>文章 · 潮汐笔记</title>
+    <meta name="description" content="潮汐笔记 TideLog：一个关于技术、设计与日常观察的个人博客。" />
+    <meta name="theme-color" content="#faf8f3" />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("tidelog.theme");
+          var param = new URLSearchParams(location.search).get("theme");
+          var prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = param || stored || (prefersDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        } catch (error) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6b5c'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f7fffb' font-family='Georgia,serif'%3E汐%3C/text%3E%3C/svg%3E"
+    />
+
+    <script defer src="./data/articles.js"></script>
+
+    <script defer src="./assets/js/site.js"></script>
+    <script defer src="./assets/js/post.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="./index.html" aria-label="潮汐笔记，返回首页">
+          <span class="brand__mark" aria-hidden="true">汐</span>
+          <span class="brand__name">潮汐笔记</span>
+          <span class="brand__latin">TideLog</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a class="site-nav__link" href="./index.html">首页</a>
+          <a class="site-nav__link" href="./archive.html">归档</a>
+          <a class="site-nav__link" href="./about.html">关于</a>
+        </nav>
+        <div class="header-tools">
+          <button
+            class="icon-btn theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="切换主题"
+            title="切换主题"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="progress" id="progress" aria-hidden="true"></div>
+
+      <article class="post" id="post" hidden>
+        <div class="wrap wrap--read">
+          <header class="post-head">
+            <a class="back-link" href="./index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+              返回首页
+            </a>
+            <div class="post-head__tags" id="postTags"></div>
+            <h1 class="post-title" id="postTitle"></h1>
+            <p class="post-subtitle" id="postSubtitle"></p>
+            <div class="post-meta" id="postMeta"></div>
+          </header>
+
+          <div id="postCoverSlot"></div>
+
+          <aside class="toc" id="toc" hidden>
+            <p class="toc__label">本文目录</p>
+            <ol class="toc__list" id="tocList"></ol>
+          </aside>
+
+          <div class="post-body prose" id="postBody"></div>
+
+          <footer class="post-foot">
+            <div class="post-foot__tags" id="postFootTags"></div>
+            <nav class="post-nav" id="postNav" aria-label="上一篇与下一篇"></nav>
+          </footer>
+        </div>
+      </article>
+
+      <section class="notfound" id="postMissing" hidden></section>
+
+      <noscript>
+        <div class="wrap wrap--read">
+          <p class="noscript-note">
+            文章正文由 JavaScript 按 URL 里的 ?slug= 渲染。请启用 JavaScript 后刷新页面。
+          </p>
+        </div>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__inner">
+          <div class="site-footer__brand">
+            <a class="brand" href="./index.html">
+              <span class="brand__mark" aria-hidden="true">汐</span>
+              <span class="brand__name">潮汐笔记</span>
+            </a>
+            <p class="site-footer__tagline">
+              记录那些值得慢下来的念头。技术、设计与日常观察，偶尔也写一点海。
+            </p>
+          </div>
+          <nav class="site-footer__nav" aria-label="页脚导航">
+            <a href="./index.html">首页</a>
+            <a href="./archive.html">归档</a>
+            <a href="./about.html">关于</a>
+          </nav>
+        </div>
+        <div class="site-footer__bottom">
+          <span>© <span data-year>2026</span> 林澈 · 潮汐笔记</span>
+          <span>手写 HTML / CSS / JS，<code>无框架</code>，<code>无构建</code></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
